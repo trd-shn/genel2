@@ -206,6 +206,7 @@ $('bSeed').onclick = newSeed;
 $('bSound').onclick = toggleSound;
 $('bRec').onclick = () => (recording ? stopRecording() : startRecording());
 $('bFull').onclick = () => { const s = $('stage'); if (document.fullscreenElement) document.exitFullscreen(); else if (s.requestFullscreen) s.requestFullscreen(); };
+$('bSet').onclick = () => $('panel').scrollIntoView({ behavior: 'smooth' });
 $('bSeedGo').onclick = () => { const v = parseInt($('seedIn').value, 10); if (v > 0) { active.reset(v); syncSeed(); } };
 $('vol').oninput = (e) => sound.setVolume(Number(e.target.value));
 
