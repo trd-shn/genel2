@@ -68,7 +68,7 @@ button, input, select { font: inherit; color: inherit; }
 .btn:active { transform: translateY(1px); }
 .btn.rec { color: #ff6b5b; }
 .btn.rec.on { background: #5a1410; border-color: #ff5a3c; color: #fff; }
-.set-btn { display: none; }
+.set-btn, .set-close { display: none; }
 .btn.small { padding: 4px 10px; font-size: 14px; }
 .stats { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13px; color: var(--muted); text-align: center; min-height: 18px; }
 
@@ -106,7 +106,13 @@ button, input, select { font: inherit; color: inherit; }
   .set-btn { display: inline-block; color: var(--acc); }
   .layout { grid-template-columns: 1fr; padding: 10px; flex: none; }
   .stage { height: auto; min-height: 0; width: min(100%, calc((100svh - 230px) * 9 / 16)); }
-  .panel { max-height: none; overflow: visible; scroll-margin-top: 140px; }
+  .panel { display: none; }
+  .panel.open {
+    display: block; position: fixed; inset: 0; z-index: 50; border-radius: 0;
+    max-height: none; overflow-y: auto; padding: 14px 14px 40px;
+  }
+  .panel.open .set-close { display: block; width: 100%; margin-bottom: 10px; color: var(--acc); }
+  body.no-scroll { overflow: hidden; }
   .tap-hint { white-space: normal; text-align: center; width: max-content; max-width: 90%; font-size: 12px; }
   .brand { font-size: 18px; }
   .top { flex-direction: column; align-items: stretch; gap: 8px; }
