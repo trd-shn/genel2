@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0e13">
+  <title>FizikLab 5 — Fizik Simülasyon Paneli</title>
+  <meta name="description" content="Tek panelde 5 fizik simülasyonu: ezici makineler, mermer döngüsü, bölünme atölyesi, video stüdyosu ve fizik deney lab. Tarayıcıda çalışır, dikey video kaydeder.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">⬢</span> FizikLab <b>5</b></div>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Modüller"></nav>
+  </header>
+
+  <main class="layout">
+    <section class="stage-wrap">
+      <div id="stage" class="stage">
+        <canvas id="view" aria-label="Simülasyon"></canvas>
+        <div id="tapHint" class="tap-hint">Sesi açmak için dokun · tıklayınca top eklenir</div>
+        <div id="recBadge" class="rec-badge" hidden>● KAYIT <span id="recTime">0.0</span> s</div>
+      </div>
+      <div class="bar">
+        <button id="bPlay" class="btn" title="Durdur / Oynat (Boşluk)">⏸</button>
+        <button id="bRestart" class="btn" title="Aynı seed ile yeniden (R)">↺</button>
+        <button id="bSeed" class="btn" title="Yeni seed (N)">🎲</button>
+        <button id="bSound" class="btn" title="Ses (M)">🔊</button>
+        <button id="bRec" class="btn rec" title="Dikey video kaydet (1080×1920)">⏺ Kaydet</button>
+        <button id="bFull" class="btn" title="Tam ekran (F)">⛶</button>
+      </div>
+      <div id="stats" class="stats"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="mod-head">
+        <h1 id="modTitle"></h1>
+        <p id="modDesc"></p>
+      </div>
+      <div class="seed-row">
+        <label>Seed <input id="seedIn" type="number" min="1" max="999999"></label>
+        <button id="bSeedGo" class="btn small">Uygula</button>
+        <label class="vol">Ses <input id="vol" type="range" min="0" max="1" step="0.01" value="0.7"></label>
+      </div>
+      <form id="controls" class="controls" onsubmit="return false"></form>
+    </aside>
+  </main>
+
+  <footer class="foot">FizikLab 5 · tamamen tarayıcıda çalışır · kurulum yok · <span id="fps"></span></footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
