@@ -323,33 +323,35 @@ class CornerHooks extends Machine {
     super(env);
     this.bodyDefaults = { pinch: true, restitution: 0.05 };
     const { R } = env;
-    this.len = R * 0.5 - 8; this.tip = R * 0.13; this.rr = 13;
+    // four straight arms on pivots near the wall; they all swing into the
+    // middle at the same moment and meet there
+    this.len = R * 0.56; this.rr = 14;
     this.arms = [];
     for (let k = 0; k < 4; k++) {
       const b = this.body();
       b.addCap(0, 0, this.len, 0, this.rr);
-      b.addCap(this.len, 0, this.len, this.tip, this.rr);
       b.addCircle(0, 0, 24);
       const a = Math.PI / 4 + (k * Math.PI) / 2;
-      b.user.px = Math.cos(a) * R * 0.5; b.user.py = Math.sin(a) * R * 0.5; b.user.dir = 1; b.user.ph = a + Math.PI;
+      b.user.px = Math.cos(a) * R * 0.4; b.user.py = Math.sin(a) * R * 0.4; b.user.ph = a + Math.PI; b.user.dir = k % 2 ? -1 : 1;
       this.arms.push(b);
     }
     this._q = 0;
   }
   pose(t) {
     const { cx, cy } = this.env;
-    for (const b of this.arms) b.setPose(cx + b.user.px, cy + b.user.py, b.user.dir * t * 2.2 + b.user.ph);
-    const q = Math.floor((t * 2.2) / (Math.PI / 2));
-    if (q !== this._q) { this._q = q; this.events.push('tick'); }
-    this.load = 0.5;
+    const w = 2.3;
+    for (const b of this.arms) b.setPose(cx + b.user.px, cy + b.user.py, b.user.dir * t * w + b.user.ph);
+    const q = Math.floor((t * w) / TAU);
+    if (q !== this._q) { this._q = q; this.events.push('slam'); }
+    this.load = 0.5 + 0.5 * Math.cos(t * w);
   }
   drawFront(ctx) {
     for (const b of this.arms) {
       const c = Math.cos(b.a), s = Math.sin(b.a);
       const ex = b.x + c * this.len, ey = b.y + s * this.len;
       drawBar(ctx, b.x, b.y, ex, ey, this.rr, this.env.style);
-      drawBar(ctx, ex, ey, ex - s * this.tip, ey + c * this.tip, this.rr, 'yellow');
-      drawHub(ctx, b.x, b.y, 26, this.env.style);
+      ctx.fillStyle = '#f2c200'; ctx.beginPath(); ctx.arc(ex, ey, this.rr * 0.85, 0, TAU); ctx.fill();
+      drawHub(ctx, b.x, b.y, 28, this.env.style);
     }
   }
 }
@@ -774,7 +776,7 @@ export const MACHINES = {
   revolver: { name: 'Döner Kol', desc: 'Dönen kol topları sabit çubuklara sıkıştırır', make: (e) => new Revolver(e) },
   hookCrush: { name: 'Kanca Çarkı', desc: 'İki S kanca birbirinin içinden geçer', make: (e) => new HookCrush(e) },
   chevrons: { name: 'Şevron', desc: 'İki V gövde süpürüp kesişir', make: (e) => new Chevrons(e) },
-  cornerHooks: { name: 'Köşe Kancaları', desc: 'Dört kanca köşelerden döner', make: (e) => new CornerHooks(e) },
+  cornerHooks: { name: 'Köşe Kolları', desc: 'Dört kol köşelerden dönüp ortada buluşur', make: (e) => new CornerHooks(e) },
   pipeFork: { name: 'Boru & Çatal', desc: 'Boru çatalın içine kayar', make: (e) => new PipeFork(e) },
   // gravity
   hydraulic: { name: 'Hidrolik Pres', desc: 'Üstten inen 800 tonluk pres', make: (e) => new HydraulicPress(e) },
